@@ -129,6 +129,8 @@ h2 em{font-style:italic;font-weight:400;color:var(--accent)}
 .flow li{position:relative;background:var(--paper);border:1px dashed var(--line-2);border-radius:14px;padding:16px 18px}
 .flow li:not(:last-child)::after{content:"→";position:absolute;right:-14px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;display:grid;place-items:center;z-index:1}
 .flow b{display:block;font-size:14.5px}
+.case.demo{margin-top:34px}
+.case-actions{display:flex;flex-wrap:wrap;gap:10px}
 .flow span{display:block;margin-top:2px;line-height:1.45;font-family:var(--fm);font-size:11.5px;color:var(--muted)}
 
 /* Code */
@@ -358,6 +360,33 @@ footer .visitas{height:20px;width:auto}
       </div>
     </div>
   </div>
+
+  <article class="case demo reveal">
+    <div class="case-top">
+      <div class="case-intro">
+        <span class="badge">DEMO EN VIVO</span>
+        <p class="eyebrow">Del mismo proyecto · Datos sintéticos</p>
+        <h3>Imputación mensual de cobranzas, en una demo que podés probar</h3>
+        <p>Toma la rendición de cobros por descuento de haberes, identifica a qué crédito corresponde cada cobro con 10 reglas en cascada, lo carga en la cuota pendiente y controla que todo cierre al centavo. Si no cierra, no entrega nada.</p>
+        <div class="kpis">
+          <div class="kpi"><b>10</b><span>reglas de coincidencia en cascada</span></div>
+          <div class="kpi"><b>$0,00</b><span>diferencia con lo rendido</span></div>
+          <div class="kpi"><b>9</b><span>tests automáticos</span></div>
+        </div>
+        <div class="tags"><span class="tag hot">Python</span><span class="tag hot">pandas</span><span class="tag">openpyxl</span><span class="tag">pytest</span><span class="tag teal">JavaScript</span><span class="tag teal">Control al centavo</span></div>
+        <div class="case-actions">
+          <a class="btn btn-accent btn-sm" href="https://pedrojess2002.github.io/proyectos/imputacion-cobranzas-demo/docs/demo/" target="_blank" rel="noopener">Probar la demo ↗</a>
+          <a class="btn btn-line btn-sm" href="https://github.com/pedrojess2002/pedrojess2002.github.io/tree/main/proyectos/imputacion-cobranzas-demo" target="_blank" rel="noopener">Ver el código ↗</a>
+        </div>
+      </div>
+      <div class="case-shot"><button type="button" data-lb="https://pedrojess2002.github.io/proyectos/imputacion-cobranzas-demo/docs/resumen.png" data-cap="Imputación de cobranzas — Resumen del Excel de control"><img src="https://pedrojess2002.github.io/proyectos/imputacion-cobranzas-demo/docs/resumen.png" alt="Resumen del Excel de control: cierre al centavo y filas resueltas por cada regla" loading="lazy" decoding="async"></button></div>
+    </div>
+    <div class="psr">
+      <div><h4><i>1</i>Problema</h4><p>La referencia de cada cobro no siempre es el número de crédito: a veces es un número de la entidad, viene corrida, trae el DNI mal cargado o paga un familiar. El cruce se hacía a mano y llevaba días en cada cierre.</p></div>
+      <div><h4><i>2</i>Solución</h4><p>Cada fila se resuelve con la primera regla que aplica, en dos pasadas: primero solo datos firmes y después el resto. Los montos van en Decimal y los casos confirmados a mano viven en un archivo de configuración, fuera del código.</p></div>
+      <div><h4><i>3</i>Resultado</h4><p>Una corrida resuelve las 495 filas de la demo en menos de un segundo, cada fila dice qué regla la resolvió y por qué, y los tests verifican crédito, destino y regla fila por fila.</p></div>
+    </div>
+  </article>
 </section>
 
 <!-- TRABAJO -->
